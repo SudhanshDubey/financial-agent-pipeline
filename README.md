@@ -46,9 +46,21 @@ python -m evals.benchmark
 | **Lint & Style** | `ruff check src/ evals/ tests/` | Python 3.12 typing, import ordering, explicit `# noqa: BLE001` error boundaries | Passing |
 
 ### 2. Live LLM Benchmark (Pending API Keys)
+### 2. Live LLM Benchmark (Pending API Keys)
+
 Live runs against `evals/live_eval_set.json` (BlackRock, Apple, Microsoft, Stripe, Databricks, OpenAI) require active `OPENAI_API_KEY` and `TAVILY_API_KEY` values in `.env`. Baseline vs. multi-agent citation %, latency, and USD cost will be populated after the first authenticated run.
 
 | Entity | Mode | Citations % | URL Grounded % | Latency (s) | Tokens | Cost ($) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
 | BlackRock (BLK) | Baseline | Pending | Pending | Pending | Pending | Pending |
 | BlackRock (BLK) | Agent | Pending | Pending | Pending | Pending | Pending |
+| Apple (AAPL) | Baseline | Pending | Pending | Pending | Pending | Pending |
+| Apple (AAPL) | Agent | Pending | Pending | Pending | Pending | Pending |
+| Microsoft (MSFT) | Baseline | Pending | Pending | Pending | Pending | Pending |
+| Microsoft (MSFT) | Agent | Pending | Pending | Pending | Pending | Pending |
+| Stripe (Private) | Baseline | Pending | Pending | Pending | Pending | Pending |
+| Stripe (Private) | Agent | Pending | Pending | Pending | Pending | Pending |
+| Databricks (Private) | Baseline | Pending | Pending | Pending | Pending | Pending |
+| Databricks (Private) | Agent | Pending | Pending | Pending | Pending | Pending |
+| OpenAI (Private) | Baseline | Pending | Pending | Pending | Pending | Pending |
+| OpenAI (Private) | Agent | Pending | Pending | Pending | Pending | Pending |
