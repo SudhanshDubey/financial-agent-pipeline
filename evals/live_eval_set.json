@@ -1,0 +1,8 @@
+[
+  { "query": "BlackRock", "ticker": "BLK", "entity_type": "public", "expect_yfinance": true },
+  { "query": "Apple", "ticker": "AAPL", "entity_type": "public", "expect_yfinance": true },
+  { "query": "Microsoft", "ticker": "MSFT", "entity_type": "public", "expect_yfinance": true },
+  { "query": "Stripe", "ticker": "", "entity_type": "private", "expect_yfinance": false },
+  { "query": "Databricks", "ticker": "", "entity_type": "private", "expect_yfinance": false },
+  { "query": "OpenAI", "ticker": "", "entity_type": "private", "expect_yfinance": false }
+]
