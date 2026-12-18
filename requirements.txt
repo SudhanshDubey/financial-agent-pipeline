@@ -1,0 +1,10 @@
+langgraph
+langchain-openai
+langchain-core
+pydantic
+python-dotenv
+tavily-python
+yfinance
+langfuse
+rich
+pytest

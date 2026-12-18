@@ -1,0 +1,42 @@
+# Bounded Multi-Agent Financial Research Pipeline
+
+Production-minded multi-agent research workflow built with **LangGraph**, **Pydantic**, **Tavily**, **yfinance**, and **Langfuse / local JSONL tracing**. Generates provenance-backed investment memos for both public equities and private-market entities inside explicit retry, cost, and latency budgets.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[START] --> B[Planner]
+    B --> C[Researcher: yfinance + Tavily]
+    C --> D[Drafter: Strict Pydantic JSON]
+    D --> E[Evaluator: URL Check + LLM Review]
+    E -->|Passed| F[Finalize Passed]
+    E -->|Failed & Within Budget| D
+    E -->|Budget / Max Retries Hit| G[Finalize Budget Stop]
+    F --> H[END]
+    G --> H
+```
+
+## Key Engineering Controls
+- **Strict Structured Output:** OpenAI `json_schema` strict mode validated via Pydantic (`ClaimWithProvenance`, `InvestmentMemo`).
+- **Two-Stage Compliance Gate:** Deterministic Python check blocks any URL not returned by retrieval tools, paired with an LLM reviewer checking numerical support.
+- **Agent Harness:** Tracks per-node token usage, estimated USD cost, wall-clock latency, retry cap (`MAX_RETRIES`), and structured errors.
+- **Observability:** Writes UTF-8 JSONL traces to `traces/runs.jsonl` and optionally streams nested traces to Langfuse Cloud.
+- **Offline Test Suite:** `pytest -v` validates budgets, provenance checks, and bounded LangGraph termination without live API calls.
+
+## Quick Start (Windows 11 PowerShell)
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env   # Add OPENAI_API_KEY and TAVILY_API_KEY
+pytest -v
+python -m src.agent --query "BlackRock" --ticker "BLK"
+python -m evals.benchmark
+```
+
+## Benchmark Results (Replace with Your Run Output)
+| Entity | Mode | Citations % | URL Grounded % | Latency (s) | Tokens | Cost ($) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| BlackRock (BLK) | Baseline | -- | -- | -- | -- | -- |
+| BlackRock (BLK) | Agent | -- | -- | -- | -- | -- |

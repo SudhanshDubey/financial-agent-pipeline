@@ -1,0 +1,8 @@
+venv/
+.env
+__pycache__/
+.pytest_cache/
+traces/*.jsonl
+traces/*.json
+*.log
+.vscode/
