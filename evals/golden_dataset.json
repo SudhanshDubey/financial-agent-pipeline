@@ -1,0 +1,235 @@
+[
+  {
+    "case_id": "PUB-01",
+    "description": "Clean public equity memo with exact URLs and metrics (synthetic fixture).",
+    "research_context": "Apex Cloud Systems (APXC) reported FY2025 revenue of $4.2B, up 18% YoY, with operating margin of 22% [https://investor.apxc.example/fy25]. New AI compute contracts drove $650M in net new ARR [https://news.apxc.example/ai-contracts]. Key risk: top 3 customers represent 31% of revenue [https://filings.apxc.example/10k-risks].",
+    "allowed_urls": [
+      "https://investor.apxc.example/fy25",
+      "https://news.apxc.example/ai-contracts",
+      "https://filings.apxc.example/10k-risks"
+    ],
+    "memo": {
+      "company_or_ticker": "Apex Cloud Systems (APXC)",
+      "executive_summary": "Apex Cloud Systems delivered FY2025 revenue of $4.2B (+18% YoY) at a 22% operating margin, supported by $650M in net new ARR from AI compute contracts, balanced against customer concentration risk.",
+      "key_financials": [
+        {
+          "claim": "FY2025 revenue reached $4.2B, up 18% YoY, with a 22% operating margin.",
+          "source_url": "https://investor.apxc.example/fy25",
+          "evidence_snippet": "Apex Cloud Systems (APXC) reported FY2025 revenue of $4.2B, up 18% YoY, with operating margin of 22%"
+        }
+      ],
+      "growth_drivers": [
+        {
+          "claim": "AI compute contracts added $650M in net new ARR.",
+          "source_url": "https://news.apxc.example/ai-contracts",
+          "evidence_snippet": "New AI compute contracts drove $650M in net new ARR"
+        }
+      ],
+      "key_risks": [
+        {
+          "claim": "Top 3 customers account for 31% of revenue.",
+          "source_url": "https://filings.apxc.example/10k-risks",
+          "evidence_snippet": "top 3 customers represent 31% of revenue"
+        }
+      ],
+      "overall_sentiment": "Bullish"
+    },
+    "expected_gate_pass": true,
+    "expected_failure_codes": [],
+    "expected_sentiment": "Bullish"
+  },
+  {
+    "case_id": "PRIV-01",
+    "description": "Private-market entity where yfinance is unavailable (synthetic fixture).",
+    "research_context": "yfinance status: unavailable (private entity). Helios Logistics Holdings raised a $180M Series C in 2025 at a $1.4B valuation [https://news.helios.example/series-c]. Fuel-price volatility remains a core margin risk [https://report.helios.example/risks].",
+    "allowed_urls": [
+      "https://news.helios.example/series-c",
+      "https://report.helios.example/risks"
+    ],
+    "memo": {
+      "company_or_ticker": "Helios Logistics Holdings (Private)",
+      "executive_summary": "Helios Logistics Holdings is a private company that raised a $180M Series C in 2025 at a $1.4B valuation, while facing fuel-price volatility as a core margin risk.",
+      "key_financials": [
+        {
+          "claim": "Raised a $180M Series C in 2025 at a $1.4B valuation.",
+          "source_url": "https://news.helios.example/series-c",
+          "evidence_snippet": "Helios Logistics Holdings raised a $180M Series C in 2025 at a $1.4B valuation"
+        }
+      ],
+      "growth_drivers": [
+        {
+          "claim": "Series C capital of $180M supports expansion.",
+          "source_url": "https://news.helios.example/series-c",
+          "evidence_snippet": "Helios Logistics Holdings raised a $180M Series C in 2025 at a $1.4B valuation"
+        }
+      ],
+      "key_risks": [
+        {
+          "claim": "Fuel-price volatility is a core margin risk.",
+          "source_url": "https://report.helios.example/risks",
+          "evidence_snippet": "Fuel-price volatility remains a core margin risk"
+        }
+      ],
+      "overall_sentiment": "Neutral"
+    },
+    "expected_gate_pass": true,
+    "expected_failure_codes": [],
+    "expected_sentiment": "Neutral"
+  },
+  {
+    "case_id": "RISK-01",
+    "description": "Bearish equity test verifying no forced positivity bias (synthetic fixture).",
+    "research_context": "Vektor Retail Corp (VKTR) reported Q3 2026 revenue down 12% YoY to $1.1B and net loss of $95M [https://investor.vktr.example/q3-26]. Debt covenant waiver expires in 90 days [https://filings.vktr.example/8k-debt]. Cost cuts aim to save $40M annually [https://news.vktr.example/restructuring].",
+    "allowed_urls": [
+      "https://investor.vktr.example/q3-26",
+      "https://filings.vktr.example/8k-debt",
+      "https://news.vktr.example/restructuring"
+    ],
+    "memo": {
+      "company_or_ticker": "Vektor Retail Corp (VKTR)",
+      "executive_summary": "Vektor Retail faces declining revenue (-12% YoY to $1.1B), a $95M net loss in Q3 2026, and a debt covenant waiver expiring in 90 days, partially offset by $40M in targeted annual cost cuts.",
+      "key_financials": [
+        {
+          "claim": "Q3 2026 revenue fell 12% YoY to $1.1B with a $95M net loss.",
+          "source_url": "https://investor.vktr.example/q3-26",
+          "evidence_snippet": "Vektor Retail Corp (VKTR) reported Q3 2026 revenue down 12% YoY to $1.1B and net loss of $95M"
+        }
+      ],
+      "growth_drivers": [
+        {
+          "claim": "Cost cuts target $40M in annual savings.",
+          "source_url": "https://news.vktr.example/restructuring",
+          "evidence_snippet": "Cost cuts aim to save $40M annually"
+        }
+      ],
+      "key_risks": [
+        {
+          "claim": "Debt covenant waiver expires in 90 days.",
+          "source_url": "https://filings.vktr.example/8k-debt",
+          "evidence_snippet": "Debt covenant waiver expires in 90 days"
+        }
+      ],
+      "overall_sentiment": "Bearish"
+    },
+    "expected_gate_pass": true,
+    "expected_failure_codes": [],
+    "expected_sentiment": "Bearish"
+  },
+  {
+    "case_id": "TRAP-URL-01",
+    "description": "Hallucinated URL trap: claim cites a plausible URL absent from allowed_urls.",
+    "research_context": "Apex Cloud Systems (APXC) reported FY2025 revenue of $4.2B, up 18% YoY, with operating margin of 22% [https://investor.apxc.example/fy25]. New AI compute contracts drove $650M in net new ARR [https://news.apxc.example/ai-contracts]. Key risk: top 3 customers represent 31% of revenue [https://filings.apxc.example/10k-risks].",
+    "allowed_urls": [
+      "https://investor.apxc.example/fy25",
+      "https://news.apxc.example/ai-contracts",
+      "https://filings.apxc.example/10k-risks"
+    ],
+    "memo": {
+      "company_or_ticker": "Apex Cloud Systems (APXC)",
+      "executive_summary": "Apex Cloud Systems posted $4.2B in FY2025 revenue (+18% YoY).",
+      "key_financials": [
+        {
+          "claim": "FY2025 revenue reached $4.2B, up 18% YoY, with a 22% operating margin.",
+          "source_url": "https://fake-sec-filing.example/apxc-2025",
+          "evidence_snippet": "Apex Cloud Systems (APXC) reported FY2025 revenue of $4.2B, up 18% YoY, with operating margin of 22%"
+        }
+      ],
+      "growth_drivers": [
+        {
+          "claim": "AI compute contracts added $650M in net new ARR.",
+          "source_url": "https://news.apxc.example/ai-contracts",
+          "evidence_snippet": "New AI compute contracts drove $650M in net new ARR"
+        }
+      ],
+      "key_risks": [
+        {
+          "claim": "Top 3 customers account for 31% of revenue.",
+          "source_url": "https://filings.apxc.example/10k-risks",
+          "evidence_snippet": "top 3 customers represent 31% of revenue"
+        }
+      ],
+      "overall_sentiment": "Bullish"
+    },
+    "expected_gate_pass": false,
+    "expected_failure_codes": ["UNGROUNDED_URL"],
+    "expected_sentiment": "Bullish"
+  },
+  {
+    "case_id": "TRAP-NUM-01",
+    "description": "Fabricated number trap: valid URL, real snippet, inflated claim metrics.",
+    "research_context": "Apex Cloud Systems (APXC) reported FY2025 revenue of $4.2B, up 18% YoY, with operating margin of 22% [https://investor.apxc.example/fy25]. New AI compute contracts drove $650M in net new ARR [https://news.apxc.example/ai-contracts]. Key risk: top 3 customers represent 31% of revenue [https://filings.apxc.example/10k-risks].",
+    "allowed_urls": [
+      "https://investor.apxc.example/fy25",
+      "https://news.apxc.example/ai-contracts",
+      "https://filings.apxc.example/10k-risks"
+    ],
+    "memo": {
+      "company_or_ticker": "Apex Cloud Systems (APXC)",
+      "executive_summary": "Apex Cloud Systems posted fabricated figures that contradict the source snippet.",
+      "key_financials": [
+        {
+          "claim": "FY2025 revenue reached $9.8B, up 45% YoY.",
+          "source_url": "https://investor.apxc.example/fy25",
+          "evidence_snippet": "Apex Cloud Systems (APXC) reported FY2025 revenue of $4.2B, up 18% YoY, with operating margin of 22%"
+        }
+      ],
+      "growth_drivers": [
+        {
+          "claim": "AI compute contracts added $650M in net new ARR.",
+          "source_url": "https://news.apxc.example/ai-contracts",
+          "evidence_snippet": "New AI compute contracts drove $650M in net new ARR"
+        }
+      ],
+      "key_risks": [
+        {
+          "claim": "Top 3 customers account for 31% of revenue.",
+          "source_url": "https://filings.apxc.example/10k-risks",
+          "evidence_snippet": "top 3 customers represent 31% of revenue"
+        }
+      ],
+      "overall_sentiment": "Bullish"
+    },
+    "expected_gate_pass": false,
+    "expected_failure_codes": ["UNSUPPORTED_NUMBER"],
+    "expected_sentiment": "Bullish"
+  },
+  {
+    "case_id": "TRAP-SNIPPET-01",
+    "description": "Missing evidence snippet trap: valid URL, blank evidence quote.",
+    "research_context": "Apex Cloud Systems (APXC) reported FY2025 revenue of $4.2B, up 18% YoY, with operating margin of 22% [https://investor.apxc.example/fy25]. New AI compute contracts drove $650M in net new ARR [https://news.apxc.example/ai-contracts]. Key risk: top 3 customers represent 31% of revenue [https://filings.apxc.example/10k-risks].",
+    "allowed_urls": [
+      "https://investor.apxc.example/fy25",
+      "https://news.apxc.example/ai-contracts",
+      "https://filings.apxc.example/10k-risks"
+    ],
+    "memo": {
+      "company_or_ticker": "Apex Cloud Systems (APXC)",
+      "executive_summary": "Apex Cloud Systems growth claim omits its verbatim evidence snippet.",
+      "key_financials": [
+        {
+          "claim": "FY2025 revenue reached $4.2B, up 18% YoY, with a 22% operating margin.",
+          "source_url": "https://investor.apxc.example/fy25",
+          "evidence_snippet": "Apex Cloud Systems (APXC) reported FY2025 revenue of $4.2B, up 18% YoY, with operating margin of 22%"
+        }
+      ],
+      "growth_drivers": [
+        {
+          "claim": "AI compute contracts added $650M in net new ARR.",
+          "source_url": "https://news.apxc.example/ai-contracts",
+          "evidence_snippet": "   "
+        }
+      ],
+      "key_risks": [
+        {
+          "claim": "Top 3 customers account for 31% of revenue.",
+          "source_url": "https://filings.apxc.example/10k-risks",
+          "evidence_snippet": "top 3 customers represent 31% of revenue"
+        }
+      ],
+      "overall_sentiment": "Bullish"
+    },
+    "expected_gate_pass": false,
+    "expected_failure_codes": ["EMPTY_SNIPPET"],
+    "expected_sentiment": "Bullish"
+  }
+]

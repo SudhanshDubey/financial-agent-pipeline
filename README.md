@@ -36,7 +36,19 @@ python -m evals.benchmark
 ```
 
 ## Benchmark Results (Replace with Your Run Output)
+## Verification & Benchmark Status
+
+### 1. Offline Deterministic Verification (Completed — No API Keys Required)
+| Suite | Command | What It Verifies | Status |
+| :--- | :--- | :--- | :--- |
+| **Unit & Mocked Graph Tests** | `python -m pytest -v` | Pydantic schemas, URL normalization, retry cap, cost/latency budgets, offline LangGraph termination | 10 passed |
+| **Golden Fixture & Trap Eval** | `python -m evals.run_golden_eval` | Clean public/private/bearish cases + planted traps (`UNGROUNDED_URL`, `UNSUPPORTED_NUMBER`, `EMPTY_SNIPPET`) | 6/6 matched |
+| **Lint & Style** | `ruff check src/ evals/ tests/` | Python 3.12 typing, import ordering, explicit `# noqa: BLE001` error boundaries | Passing |
+
+### 2. Live LLM Benchmark (Pending API Keys)
+Live runs against `evals/live_eval_set.json` (BlackRock, Apple, Microsoft, Stripe, Databricks, OpenAI) require active `OPENAI_API_KEY` and `TAVILY_API_KEY` values in `.env`. Baseline vs. multi-agent citation %, latency, and USD cost will be populated after the first authenticated run.
+
 | Entity | Mode | Citations % | URL Grounded % | Latency (s) | Tokens | Cost ($) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| BlackRock (BLK) | Baseline | -- | -- | -- | -- | -- |
-| BlackRock (BLK) | Agent | -- | -- | -- | -- | -- |
+| BlackRock (BLK) | Baseline | Pending | Pending | Pending | Pending | Pending |
+| BlackRock (BLK) | Agent | Pending | Pending | Pending | Pending | Pending |
