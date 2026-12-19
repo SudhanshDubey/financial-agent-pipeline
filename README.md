@@ -35,7 +35,8 @@ python -m src.agent --query "BlackRock" --ticker "BLK"
 python -m evals.benchmark
 ```
 
-## Benchmark Results (Replace with Your Run Output)
+## Benchmark Results 
+
 ## Verification & Benchmark Status
 
 ### 1. Offline Deterministic Verification (Completed — No API Keys Required)
@@ -45,7 +46,7 @@ python -m evals.benchmark
 | **Golden Fixture & Trap Eval** | `python -m evals.run_golden_eval` | Clean public/private/bearish cases + planted traps (`UNGROUNDED_URL`, `UNSUPPORTED_NUMBER`, `EMPTY_SNIPPET`) | 6/6 matched |
 | **Lint & Style** | `ruff check src/ evals/ tests/` | Python 3.12 typing, import ordering, explicit `# noqa: BLE001` error boundaries | Passing |
 
-### 2. Live LLM Benchmark (Pending API Keys)
+
 ### 2. Live LLM Benchmark (Pending API Keys)
 
 Live runs against `evals/live_eval_set.json` (BlackRock, Apple, Microsoft, Stripe, Databricks, OpenAI) require active `OPENAI_API_KEY` and `TAVILY_API_KEY` values in `.env`. Baseline vs. multi-agent citation %, latency, and USD cost will be populated after the first authenticated run.
@@ -64,3 +65,20 @@ Live runs against `evals/live_eval_set.json` (BlackRock, Apple, Microsoft, Strip
 | Databricks (Private) | Agent | Pending | Pending | Pending | Pending | Pending |
 | OpenAI (Private) | Baseline | Pending | Pending | Pending | Pending | Pending |
 | OpenAI (Private) | Agent | Pending | Pending | Pending | Pending | Pending |
+
+<!-- BENCHMARK_RESULTS_START -->
+### Latest Benchmark Run (`traces/benchmark_results.json`)
+
+- **Status:** Recorded from local benchmark output.
+
+| Entity | Mode | Citations % | URL Grounded % | Latency (s) | Tokens | Cost ($) | Stop / Retries |
+| :--- | :--- | :---: | :---: | ---: | ---: | ---: | :--- |
+| BlackRock (BLK) | baseline | 0.0 | 0.0 | 4.05 | 0 | 0.00000 | retries=0 |
+| BlackRock (BLK) | agent | 0.0 | 0.0 | 1.98 | 0 | 0.00000 | Max retries (3) reached. |
+| Microsoft (MSFT) | baseline | 0.0 | 0.0 | 2.31 | 0 | 0.00000 | retries=0 |
+| Microsoft (MSFT) | agent | 0.0 | 0.0 | 2.63 | 0 | 0.00000 | Max retries (3) reached. |
+| Apple (AAPL) | baseline | 0.0 | 0.0 | 0.73 | 0 | 0.00000 | retries=0 |
+| Apple (AAPL) | agent | 0.0 | 0.0 | 2.14 | 0 | 0.00000 | Max retries (3) reached. |
+| Stripe (Private) | baseline | 0.0 | 0.0 | 0.78 | 0 | 0.00000 | retries=0 |
+| Stripe (Private) | agent | 0.0 | 0.0 | 2.37 | 0 | 0.00000 | Max retries (3) reached. |
+<!-- BENCHMARK_RESULTS_END -->
